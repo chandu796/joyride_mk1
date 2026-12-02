@@ -1,0 +1,239 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Joyride MK1 RESTful Web Service",
+    "version": "1.0.0",
+    "description": "API for Joyride MK1 - Private Group Road Trip Application (CS3302 Development of Web Services CIE-3)",
+    "contact": {
+      "name": "Varshini VK"
+    }
+  },
+  "servers": [
+    {
+      "url": "http://localhost:5000",
+      "description": "Local Development Server"
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    }
+  },
+  "security": [
+    {
+      "bearerAuth": []
+    }
+  ],
+  "paths": {
+    "/api/health": {
+      "get": {
+        "summary": "Health check endpoint",
+        "responses": {
+          "200": {
+            "description": "Service is operational"
+          }
+        }
+      }
+    },
+    "/api/auth/register": {
+      "post": {
+        "summary": "Register a new user",
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "email": {
+                    "type": "string"
+                  },
+                  "password": {
+                    "type": "string"
+                  },
+                  "vehicleCategory": {
+                    "type": "string"
+                  },
+                  "vehicleType": {
+                    "type": "string"
+                  },
+                  "country": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "User registered successfully"
+          }
+        }
+      }
+    },
+    "/api/auth/login": {
+      "post": {
+        "summary": "Authenticate user",
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "email": {
+                    "type": "string"
+                  },
+                  "password": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Authentication successful"
+          }
+        }
+      }
+    },
+    "/api/rides": {
+      "post": {
+        "summary": "Create a new private ride",
+        "responses": {
+          "201": {
+            "description": "Ride created"
+          }
+        }
+      }
+    },
+    "/api/rides/code/{code}": {
+      "get": {
+        "summary": "Get ride details by unique code",
+        "parameters": [
+          {
+            "name": "code",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Ride details"
+          }
+        }
+      }
+    },
+    "/api/rides/{id}/start": {
+      "post": {
+        "summary": "Start ride (Captain only)",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Ride started"
+          }
+        }
+      }
+    },
+    "/api/rides/{id}/end": {
+      "post": {
+        "summary": "End ride and save to history (Captain only)",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Ride ended"
+          }
+        }
+      }
+    },
+    "/api/members/join": {
+      "post": {
+        "summary": "Join a private ride via code",
+        "responses": {
+          "200": {
+            "description": "Joined ride"
+          }
+        }
+      }
+    },
+    "/api/locations/{rideId}": {
+      "post": {
+        "summary": "Send GPS location update",
+        "responses": {
+          "200": {
+            "description": "Location recorded"
+          }
+        }
+      }
+    },
+    "/api/chat/{rideId}": {
+      "get": {
+        "summary": "Get chat history",
+        "responses": {
+          "200": {
+            "description": "Messages"
+          }
+        }
+      },
+      "post": {
+        "summary": "Send chat message",
+        "responses": {
+          "201": {
+            "description": "Message sent"
+          }
+        }
+      }
+    },
+    "/api/emergency/{rideId}": {
+      "post": {
+        "summary": "Trigger SOS alert",
+        "responses": {
+          "201": {
+            "description": "Alert broadcasted"
+          }
+        }
+      },
+      "get": {
+        "summary": "Get active alerts",
+        "responses": {
+          "200": {
+            "description": "Alert list"
+          }
+        }
+      }
+    }
+  }
+}

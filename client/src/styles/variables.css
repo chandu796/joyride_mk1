@@ -1,0 +1,30 @@
+:root {
+  --color-racing-red: #E63946;
+  --color-racing-red-hover: #D62839;
+  --color-racing-red-glow: rgba(230, 57, 70, 0.4);
+  --color-orange: #FF6B35;
+  --color-orange-glow: rgba(255, 107, 53, 0.35);
+  
+  --color-black: #0A0A0A;
+  --color-charcoal: #14141E;
+  --color-charcoal-light: #1E1E2C;
+  --color-card-bg: rgba(26, 26, 40, 0.75);
+  --color-card-border: rgba(255, 255, 255, 0.08);
+  --color-card-border-hover: rgba(230, 57, 70, 0.4);
+
+  --color-text-primary: #FFFFFF;
+  --color-text-secondary: #B0B0C4;
+  --color-text-muted: #6C6C82;
+
+  --color-emerald: #2ECC71;
+  --color-amber: #F39C12;
+  --color-cyan: #00D2D3;
+
+  --font-display: 'Orbitron', -apple-system, sans-serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+}
